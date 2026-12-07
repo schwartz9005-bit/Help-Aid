@@ -1,0 +1,615 @@
+
+/* ==========================================
+   1. ROOT VARIABLES (COLOR SETTINGS)
+   ========================================== */
+
+/* Stores reusable colors that can be used throughout the CSS. */
+
+:root {
+    --bl: #7ab6e8;  /* Blue */
+    --gr: #c8d0d9;  /* Gray */
+    --gn: #0cb85f;  /* Green */
+    --lg: #1f78d1;  /* Light/Dark Blue */
+    --rd: #d62828;  /* Red */
+    --tx: #111;     /* Main Text Color */
+    --ok: #0a8f4a;  /* Available / Success */
+    --no: #c0392b;  /* Unavailable / Error */
+}
+
+
+/* ==========================================
+   2. GLOBAL SETTINGS
+   ========================================== */
+
+/* Applies box-sizing to all HTML elements.
+   This makes width and height calculations easier. */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* Sets the general appearance of the webpage. */
+
+body {
+    margin: 0;
+    background: #e9eef3;
+    color: var(--tx);
+
+    /* Sets the font family and text spacing. */
+    font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+
+/* Main application container.
+   Keeps the application centered and limits its width to 440px. */
+
+#app {
+    max-width: 440px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #fff;
+    position: relative;
+    padding-bottom: 70px;
+}
+
+
+/* Makes buttons and input fields use the same font as the webpage. */
+
+button,
+input {
+    font: inherit;
+}
+
+/* Removes default button borders and enables the pointer cursor. */
+
+button {
+    cursor: pointer;
+    border: 0;
+}
+
+
+/* ==========================================
+   3. HEADER
+   ========================================== */
+
+/* Styles the header displayed at the top of application screens. */
+
+.hd {
+    background: var(--bl);
+    padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+
+/* Styles the back button inside the header. */
+
+.hd button {
+    background: none;
+    font-size: 1.8rem;
+    line-height: 1;
+    padding: 0;
+}
+
+
+/* ==========================================
+   4. GENERAL CONTAINERS AND BUTTONS
+   ========================================== */
+
+/* Styles the boxes used to display information,
+   such as doctor details and appointment information. */
+
+.bx {
+    background: var(--gr);
+    margin: 12px 14px;
+    padding: 14px;
+    border-radius: 6px;
+}
+
+
+/* Styles rounded labels used for dates, times, and specialties. */
+
+.pill {
+    background: var(--bl);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+
+/* Creates a flexible row layout for displaying information. */
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    flex-wrap: wrap;
+}
+
+
+/* Main green button used for important actions. */
+
+.go {
+    background: var(--gn);
+    color: #000;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 14px;
+    width: 100%;
+}
+
+
+/* ==========================================
+   5. LOGIN AND REGISTRATION SCREEN
+   ========================================== */
+
+/* Styles the login and registration page. */
+
+.lg {
+    min-height: 100vh;
+
+    /* Creates decorative circular background effects. */
+    background:
+        radial-gradient(circle at 85% 8%, #a9d2f3 0 70px, transparent 71px),
+        radial-gradient(circle at 10% 30%, #9ccaf0 0 45px, transparent 46px),
+        var(--bl);
+
+    padding: 60px 28px;
+    text-align: center;
+}
+
+
+/* Styles the help-AID logo. */
+
+.logo {
+    font-size: 3.2rem;
+    font-weight: 900;
+
+    /* Adds an outline around the text. */
+    -webkit-text-stroke: 2px #000;
+    paint-order: stroke fill;
+
+    color: var(--lg);
+}
+
+
+/* Changes the color of the AID portion of the logo. */
+
+.logo b {
+    color: var(--rd);
+}
+
+
+/* Styles the welcome heading. */
+
+.lg h2 {
+    margin: 14px 0 26px;
+}
+
+
+/* Styles the login and registration labels. */
+
+.lg label {
+    display: block;
+    text-align: left;
+    font-weight: 700;
+    margin: 12px 6px 4px;
+}
+
+
+/* Styles the login and registration input fields. */
+
+.lg input {
+    width: 100%;
+    border-radius: 999px;
+    background: var(--gr);
+    padding: 14px 20px;
+    border: 0;
+}
+
+
+/* Positions the links below the input fields. */
+
+.lk {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 6px 22px;
+    font-size: .9rem;
+}
+
+
+/* Styles the login and registration links. */
+
+.lk a {
+    color: #000;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+
+/* Displays error messages in red. */
+
+.er {
+    color: var(--rd);
+    font-weight: 600;
+    min-height: 1.4em;
+    margin-top: 6px;
+}
+
+
+/* ==========================================
+   6. HOME SCREEN BUTTONS
+   ========================================== */
+
+/* Creates a two-column layout for dashboard buttons. */
+
+.tl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0 14px;
+}
+
+
+/* Styles the dashboard buttons. */
+
+.tl button {
+    background: var(--bl);
+    border-radius: 14px;
+    padding: 18px 8px;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+
+/* Displays the dashboard button icons above their labels. */
+
+.tl span {
+    display: block;
+    font-size: 1.8rem;
+}
+
+
+/* Styles the specialty section headings. */
+
+h3 {
+    margin: 18px 14px 4px;
+}
+
+
+/* Creates a four-column grid for medical specialties. */
+
+.sg {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 8px 14px;
+}
+
+
+/* Styles each specialty button. */
+
+.sg button {
+    background: var(--gr);
+    border-radius: 10px;
+    padding: 10px 2px;
+    font-size: .72rem;
+}
+
+
+/* Displays specialty icons above their names. */
+
+.sg span {
+    display: block;
+    font-size: 1.5rem;
+}
+
+
+/* ==========================================
+   7. SPECIALTY AND DATE FILTER BUTTONS
+   ========================================== */
+
+/* Creates a horizontally scrollable row of buttons.
+   Useful when there are more buttons than available screen space. */
+
+.ch {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 14px 4px;
+}
+
+
+/* Default appearance of filter and selection buttons. */
+
+.c {
+    background: var(--gr);
+    border-radius: 999px;
+    padding: 8px 14px;
+    white-space: nowrap;
+}
+
+
+/* Highlights the currently selected button. */
+
+.c.on {
+    background: var(--bl);
+    font-weight: 700;
+}
+
+
+/* Makes unavailable time slots appear faded and crossed out. */
+
+.c:disabled {
+    opacity: .4;
+    text-decoration: line-through;
+}
+
+
+/* ==========================================
+   8. DOCTOR INFORMATION CARDS
+   ========================================== */
+
+/* Arranges the doctor's avatar and information horizontally. */
+
+.dc {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+
+/* Creates a circular placeholder for the doctor's profile picture. */
+
+.av {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #5a5a5a;
+
+    flex: none;
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Creates the head portion of the placeholder avatar. */
+
+.av:before {
+    content: "";
+    position: absolute;
+    left: 19px;
+    top: 10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ccc;
+}
+
+
+/* Creates the body portion of the placeholder avatar. */
+
+.av:after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 31px;
+    width: 40px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ccc;
+}
+
+
+/* Allows the doctor's information to occupy the remaining space. */
+
+.in {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* Styles the doctor's name. */
+
+.nm {
+    font-weight: 700;
+}
+
+
+/* Styles secondary information such as specialty and next availability. */
+
+.mu {
+    font-size: .85rem;
+    color: #3a4652;
+}
+
+
+/* ==========================================
+   9. DOCTOR AVAILABILITY STATUS
+   ========================================== */
+
+/* General appearance of availability labels. */
+
+.st {
+    font-size: .75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+}
+
+
+/* Green label for available doctors. */
+
+.a {
+    background: var(--ok);
+}
+
+
+/* Red label for unavailable doctors. */
+
+.u {
+    background: var(--no);
+}
+
+
+/* Styles the doctor selection button. */
+
+.sel {
+    background: var(--bl);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 700;
+}
+
+
+/* Changes the appearance of a disabled selection button. */
+
+.sel:disabled {
+    background: #aab;
+    color: #556;
+}
+
+
+/* ==========================================
+   10. PAYMENT AND RATING DISPLAY
+   ========================================== */
+
+/* Aligns payment details horizontally. */
+
+.sr {
+    display: flex;
+    justify-content: space-between;
+    margin: 2px 0;
+}
+
+
+/* Styles the doctor's star rating. */
+
+.star {
+    color: #f5e400;
+    letter-spacing: 2px;
+}
+
+
+/* Changes the color of the unfilled rating stars. */
+
+.star i {
+    color: var(--bl);
+    font-style: normal;
+}
+
+
+/* ==========================================
+   11. APPOINTMENT DATE DISPLAY
+   ========================================== */
+
+/* Styles the date and time display container. */
+
+.dt {
+    background: #fff;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-weight: 600;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+
+/* ==========================================
+   12. BOTTOM NAVIGATION BAR
+   ========================================== */
+
+/* Keeps the navigation bar fixed at the bottom of the screen. */
+
+.nv {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 440px;
+
+    background: var(--bl);
+    display: flex;
+
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+
+/* Styles each navigation button. */
+
+.nv button {
+    flex: 1;
+    background: none;
+    padding: 10px 0;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+
+/* Displays navigation icons above their labels. */
+
+.nv span {
+    display: block;
+    font-size: 1.3rem;
+}
+
+
+/* Highlights the currently active navigation section. */
+
+.nv .on {
+    background: #a9d2f3;
+}
+
+
+/* ==========================================
+   13. EMPTY AND SUCCESS SCREENS
+   ========================================== */
+
+/* Centers messages displayed when there are no appointments. */
+
+.em {
+    text-align: center;
+    color: #556;
+    padding: 30px 14px;
+}
+
+
+/* Centers the appointment success message. */
+
+.ok {
+    text-align: center;
+    padding: 40px 24px;
+}
+
+
+/* Enlarges the success icon. */
+
+.ok .big {
+    font-size: 3rem;
+}
+
+
+/* ==========================================
+   14. CANCEL AND LOGOUT BUTTON
+   ========================================== */
+
+/* Styles buttons used for canceling appointments and logging out. */
+
+.x {
+    background: none;
+    color: var(--no);
+    font-weight: 700;
+    text-decoration: underline;
+}

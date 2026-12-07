@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Defines the character encoding used by the webpage. -->
+    <meta charset="utf-8">
+
+    <!-- Makes the website responsive on mobile phones and other devices. -->
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <!-- Sets the title displayed in the browser tab. -->
+    <title>help-AID</title>
+
+    <!-- Lets browsers install the website as an app and sets the app's color. -->
+    <meta name="theme-color" content="#7ab6e8">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Connects the external CSS file for the website's design and layout. -->
+    <link rel="stylesheet" href="style-help.css">
+
+</head>
+
+<body>
+
+    <!-- Main container where the JavaScript application will be displayed. -->
+    <div id="app"></div>
+
+    <!-- Connects the JavaScript file that controls the application's functionality. -->
+    <script src="app-help.js"></script>
+
+    <!-- Registers the service worker so the app can be installed and open offline. -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("sw.js").catch(function () {});
+        }
+    </script>
+
+</body>
+
+</html>
